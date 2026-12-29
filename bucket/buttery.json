@@ -1,27 +1,27 @@
 {
     "autoupdate": {
-        "url": "https://github.com/mcandre/buttery/archive/HEAD.tar.gz",
-        "extract_dir": "buttery-main"
+        "url": "https://github.com/mcandre/buttery/archive/HEAD.tgz"
     },
     "bin": "buttery.exe",
     "checkver": {
-        "url": "https://github.com/mcandre/buttery/commits/main.atom",
-        "regex": "<updated>([^<]+)</updated>"
+        "regex": "<updated>([^<]+)</updated>",
+        "url": "https://github.com/mcandre/buttery/commits/main.atom"
     },
     "depends": [
         "main/go"
     ],
     "description": "gif video editor",
-    "extract_dir": "buttery-main",
     "homepage": "https://github.com/mcandre/buttery",
     "installer": {
         "script": [
-            "Push-Location $dir",
-            "go build -o buttery.exe ./cmd/buttery",
+            "$src = Get-ChildItem -Path $dir -Directory -Filter 'buttery-*' | Select-Object -First 1",
+            "if (-not $src) { throw 'Could not find extracted buttery-* directory' }",
+            "Push-Location $src.FullName",
+            "go build -o (Join-Path $dir 'buttery.exe') ./cmd/buttery",
             "Pop-Location"
         ]
     },
-    "license": "0BSD",
-    "url": "https://github.com/mcandre/buttery/archive/HEAD.tar.gz",
+    "license": "0",
+    "url": "https://github.com/mcandre/buttery/archive/HEAD.tgz",
     "version": "nightly"
 }
